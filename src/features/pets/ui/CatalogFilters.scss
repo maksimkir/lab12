@@ -1,0 +1,132 @@
+@use '../../../shared/styles/mixins' as *;
+
+// Блок "catalog-filters". Mobile first: пошук + кнопка "Фільтри", панель розгортається по кліку.
+// З планшета панель завжди видима, кнопка "Фільтри" ховається.
+.catalog-filters {
+  @include card;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.75rem;
+
+  @include from($bp-md) {
+    padding: 1rem;
+  }
+
+  &__top {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  &__search {
+    position: relative;
+    flex: 1;
+  }
+
+  &__search-icon {
+    position: absolute;
+    top: 50%;
+    left: 0.75rem;
+    font-size: 0.875rem;
+    pointer-events: none;
+    transform: translateY(-50%);
+  }
+
+  &__search-input {
+    padding-left: 2.25rem;
+  }
+
+  &__toggle {
+    flex-shrink: 0;
+
+    @include from($bp-md) {
+      display: none;
+    }
+  }
+
+  &__badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.25rem;
+    font-size: 0.75rem;
+    color: var(--color-on-primary);
+    background: var(--color-primary);
+    border-radius: 999px;
+  }
+
+  // сегментований перемикач виду: на мобільному — на всю ширину
+  &__species {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-sm);
+
+    @include from($bp-md) {
+      display: inline-grid;
+      align-self: flex-start;
+    }
+  }
+
+  &__segment {
+    @include touch-target;
+
+    padding: 0.5rem 0.25rem;
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    border-radius: calc(var(--radius-sm) - 0.125rem);
+    -webkit-tap-highlight-color: transparent;
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+
+    @include from($bp-md) {
+      padding: 0.5rem 1rem;
+    }
+
+    &--active {
+      color: var(--color-text);
+      background: var(--color-surface);
+      box-shadow: var(--shadow);
+    }
+  }
+
+  &__panel {
+    display: none;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    &--open {
+      display: flex;
+    }
+
+    @include from($bp-md) {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      align-items: end;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__view {
+    display: flex;
+    gap: 0.25rem;
+  }
+}
