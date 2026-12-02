@@ -1,0 +1,134 @@
+@use 'mixins' as *;
+@use 'blocks/button';
+@use 'blocks/field';
+
+// Тема — CSS-змінні; темна тема вмикається атрибутом data-theme на <html>.
+:root {
+  --color-background: #f6f7f4;
+  --color-surface: #fff;
+  --color-surface-muted: #eef1ec;
+  --color-input: #fff;
+  --color-border: #d9ded6;
+  --color-text: #1c2421;
+  --color-text-muted: #5f6b66;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #ccfbf1;
+  --color-on-primary: #fff;
+  --color-accent: #f97316;
+  --color-success: #15803d;
+  --color-danger: #dc2626;
+  --color-favorite: #e11d48;
+  --radius: 1rem;
+  --radius-sm: 0.625rem;
+  --shadow: 0 1px 2px rgb(15 23 42 / 6%), 0 4px 12px rgb(15 23 42 / 4%);
+  --header-height: 3.5rem;
+  --bottom-nav-height: 4rem;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --color-background: #0d1513;
+  --color-surface: #16211e;
+  --color-surface-muted: #1f2c28;
+  --color-input: #0f1917;
+  --color-border: #2c3b36;
+  --color-text: #e6efec;
+  --color-text-muted: #9aaba5;
+  --color-primary: #2dd4bf;
+  --color-primary-hover: #5eead4;
+  --color-primary-soft: #134e4a;
+  --color-on-primary: #042f2e;
+  --color-success: #4ade80;
+  --color-danger: #f87171;
+  --color-favorite: #fb7185;
+  --shadow: 0 1px 3px rgb(0 0 0 / 40%);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-background);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+.page-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+
+  @include from($bp-md) {
+    font-size: 2rem;
+  }
+}
+
+.page-subtitle {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

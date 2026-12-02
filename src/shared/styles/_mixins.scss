@@ -1,0 +1,31 @@
+// Спільні міксини. Mobile first: базові стилі — для телефона,
+// розширення для більших екранів — через min-width media queries.
+
+$bp-sm: 36rem; // ~576px — великі телефони
+$bp-md: 48rem; // ~768px — планшети
+$bp-lg: 64rem; // ~1024px — ноутбуки
+$bp-xl: 80rem; // ~1280px — десктоп
+
+@mixin from($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}
+
+@mixin focus-ring {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@mixin card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+// мінімальна зона дотику 44×44px (WCAG 2.5.5)
+@mixin touch-target {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
