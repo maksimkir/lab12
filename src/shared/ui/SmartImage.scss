@@ -1,0 +1,25 @@
+// Блок "smart-image": контейнер задає пропорції, зображення заповнює його
+.smart-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+
+    &--loaded {
+      opacity: 1;
+    }
+  }
+
+  &__fallback {
+    font-size: 3rem;
+    opacity: 0.6;
+  }
+}

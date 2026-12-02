@@ -1,0 +1,93 @@
+@use '../styles/mixins' as *;
+
+// Блок "status-message": стани loading / error / empty / success
+.status-message {
+  @include card;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 2rem 1.25rem;
+  color: var(--color-text-muted);
+  text-align: center;
+
+  &__icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  &__title {
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    max-width: 32rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+  }
+
+  &__spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: status-message-spin 0.8s linear infinite;
+  }
+
+  &--empty {
+    border-style: dashed;
+    box-shadow: none;
+  }
+
+  &--error {
+    border-color: var(--color-danger);
+  }
+
+  &--error &__title {
+    color: var(--color-danger);
+  }
+
+  &--success {
+    border-color: var(--color-success);
+  }
+
+  &--compact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    text-align: left;
+    box-shadow: none;
+  }
+
+  &--compact &__icon {
+    font-size: 1.25rem;
+  }
+
+  &--compact &__spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  &--compact &__body {
+    flex: 1 1 12rem;
+  }
+}
+
+@keyframes status-message-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

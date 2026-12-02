@@ -1,0 +1,37 @@
+// Блок "chip"
+.chip {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  border-radius: 999px;
+
+  &--neutral {
+    color: var(--color-text);
+    background: var(--color-surface-muted);
+  }
+
+  &--primary {
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+
+  &--accent {
+    color: #9a3412;
+    background: #ffedd5;
+  }
+
+  &--success {
+    color: var(--color-success);
+    background: color-mix(in srgb, var(--color-success) 15%, transparent);
+  }
+
+  &--muted {
+    color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+  }
+}
