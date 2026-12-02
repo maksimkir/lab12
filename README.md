@@ -45,7 +45,7 @@ npm install
 npm run dev        # http://localhost:5173
 ```
 
-`.env` не обов'язковий: усі адреси API мають значення за замовчуванням. Щоб підставити свій ключ або mock, скопіюйте `.env.example` у `.env`.
+Скопіюйте `.env.example` у `.env` і вставте безкоштовні ключі TheDogAPI / TheCatAPI (без них API відповідає 403). Адреси API мають значення за замовчуванням.
 
 | Команда | Що робить |
 | --- | --- |
@@ -61,7 +61,7 @@ npm run dev        # http://localhost:5173
 | --- | --- |
 | `VITE_DOG_API_URL` | `https://api.thedogapi.com/v1` |
 | `VITE_CAT_API_URL` | `https://api.thecatapi.com/v1` |
-| `VITE_DOG_API_KEY`, `VITE_CAT_API_KEY` | порожньо. Безкоштовний ключ знімає ліміт на кількість фото |
+| `VITE_DOG_API_KEY`, `VITE_CAT_API_KEY` | порожньо. **Потрібні**: без ключа API відповідає 403. Безкоштовний ключ — на https://thedogapi.com і https://thecatapi.com |
 | `VITE_ADOPTION_API_URL` | `https://dummyjson.com` |
 
 ## Маршрути
@@ -205,7 +205,9 @@ GitHub Actions (`.github/workflows/deploy.yml`) на кожен push у `main`:
 2. Копіює `index.html` у `404.html`, щоб пряме відкриття `/lab12/pets/dog-1` працювало на GitHub Pages.
 3. Публікує `dist` через `actions/deploy-pages`.
 
-Одноразове налаштування: **Settings → Pages → Source: GitHub Actions**.
+Одноразове налаштування:
+- **Settings → Pages → Source: GitHub Actions**;
+- **Settings → Secrets and variables → Actions**: секрети `VITE_DOG_API_KEY` і `VITE_CAT_API_KEY` (підставляються під час збірки). Ключ потрапляє в клієнтський бандл, як і будь-який ключ фронтенд-застосунку, тому використовуються безкоштовні ключі без доступу до платних функцій.
 
 ## Обмеження навчальних API
 

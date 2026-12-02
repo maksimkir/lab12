@@ -53,6 +53,9 @@ export function getErrorMessage(error: unknown): string {
     case 'abort':
       return 'Запит скасовано.'
     case 'http':
+      if (apiError.status === 401 || apiError.status === 403) {
+        return 'API відхилив запит: потрібен дійсний API-ключ (VITE_DOG_API_KEY / VITE_CAT_API_KEY).'
+      }
       if (apiError.status === 404) return 'Нічого не знайдено за цією адресою.'
       if (apiError.status === 429) return 'Забагато запитів. Зачекайте трохи й спробуйте знову.'
       if (apiError.status !== null && apiError.status >= 500) {
